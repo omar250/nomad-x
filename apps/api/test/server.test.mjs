@@ -18,7 +18,7 @@ test("health endpoint returns service status", async (context) => {
   const body = await response.json();
   assert.equal(body.status, "ok");
   assert.equal(body.service, "nomad-x-api");
-  assert.equal(body.version, "0.2.0");
+  assert.equal(body.version, "0.2.1");
 });
 
 test("API index lists supported modules", async (context) => {
@@ -35,14 +35,19 @@ test("unknown routes return a JSON 404", async (context) => {
   assert.equal((await response.json()).error, "not_found");
 });
 
-test("AI status never exposes the API key", async (context) => {
-  const base = await withServer(context, { aiApiKey: "secret-test-key", aiModel: "test-model" });
+test("AI status never exposes the API key or internal endpoint", async (context) => {
+  const base = await withServer(context, {
+    aiApiKey: "secret-test-key",
+    aiModel: "test-model",
+    aiBaseUrl: "http://private-host:11434/v1",
+  });
   const response = await fetch(`${base}/api/v1/ai/status`);
   const body = await response.json();
   assert.equal(response.status, 200);
   assert.equal(body.model, "test-model");
   assert.equal(body.apiKeyConfigured, true);
   assert.equal(JSON.stringify(body).includes("secret-test-key"), false);
+  assert.equal(JSON.stringify(body).includes("private-host"), false);
 });
 
 test("AI chat forwards valid messages to an OpenAI-compatible provider", async (context) => {
