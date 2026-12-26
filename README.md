@@ -52,4 +52,4 @@ Set `VITE_API_BASE_URL` in `apps/web/.env.local` to point the web client at the 
 
 ## License
 
-The source code in this repository is intended to be released under the Apache-2.0 license. See `LICENSE`.
+No license has been selected for this independent project yet. Do not assume that the source may be redistributed until a license is added. Any source code later adapted from Project NOMAD must retain the applicable upstream license and notices.
