@@ -49,8 +49,8 @@ import java.net.URL
 
 private val Night = Color(0xFF0B1423)
 private val Panel = Color(0xFF17253A)
-private val Accent = Color(0xFFA79EFF)
-private val Muted = Color(0xFF9BAAC0)
+private val Accent = Color.White
+private val Muted = Color.White
 
 private data class ChatItem(val role: String, val content: String)
 
@@ -84,6 +84,7 @@ private fun NomadXApp() {
                 OutlinedTextField(
                     value = apiUrl,
                     onValueChange = { apiUrl = it },
+                    readOnly = true,
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text("NOMAD X API URL", color = Color.White) },
                     placeholder = { Text("https://nomad-x-api.vercel.app", color = Color.White.copy(alpha = 0.7f)) },
