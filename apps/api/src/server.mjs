@@ -173,6 +173,12 @@ export function createApiServer(options = {}) {
   });
 }
 
+// Vercel Node.js Function entrypoint. The same API server handles all routes.
+const vercelApiServer = createApiServer();
+export default function handler(request, response) {
+  vercelApiServer.emit("request", request, response);
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const server = createApiServer();
   server.listen(port, host, () => {
