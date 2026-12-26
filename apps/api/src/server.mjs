@@ -6,12 +6,12 @@ const host = process.env.HOST ?? "0.0.0.0";
 const allowedOrigin = process.env.WEB_ORIGIN ?? "http://localhost:5173";
 const MAX_BODY_BYTES = 1024 * 1024;
 
-function sendJson(response, status, payload, origin = allowedOrigin) {
+function sendJson(response, status, payload) {
   response.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
     "x-content-type-options": "nosniff",
-    "access-control-allow-origin": origin,
+    "access-control-allow-origin": allowedOrigin,
     "access-control-allow-methods": "GET, POST, OPTIONS",
     "access-control-allow-headers": "content-type, authorization",
     "vary": "Origin",
@@ -23,24 +23,29 @@ function readJson(request) {
   return new Promise((resolve, reject) => {
     let body = "";
     let bytes = 0;
+    let settled = false;
     request.setEncoding("utf8");
     request.on("data", (chunk) => {
+      if (settled) return;
       bytes += Buffer.byteLength(chunk);
       if (bytes > MAX_BODY_BYTES) {
+        settled = true;
         reject(Object.assign(new Error("Request body is too large"), { statusCode: 413 }));
-        request.destroy();
         return;
       }
       body += chunk;
     });
     request.on("end", () => {
+      if (settled) return;
       try {
         resolve(JSON.parse(body || "{}"));
       } catch {
         reject(Object.assign(new Error("Request body must be valid JSON"), { statusCode: 400 }));
       }
     });
-    request.on("error", reject);
+    request.on("error", (error) => {
+      if (!settled) reject(error);
+    });
   });
 }
 
@@ -82,7 +87,7 @@ export function createApiServer(options = {}) {
       return sendJson(response, 200, {
         status: "ok",
         service: "nomad-x-api",
-        version: "0.2.0",
+        version: "0.2.1",
         timestamp: new Date().toISOString(),
       });
     }
@@ -98,7 +103,6 @@ export function createApiServer(options = {}) {
     if (request.method === "GET" && url.pathname === "/api/v1/ai/status") {
       return sendJson(response, 200, {
         provider: "openai-compatible",
-        endpoint: aiBaseUrl,
         model: aiModel,
         apiKeyConfigured: Boolean(aiApiKey),
         chatEnabled: Boolean(aiBaseUrl && aiModel),
