@@ -1,0 +1,14 @@
+{
+  "name": "nomad-x",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["apps/web", "apps/api"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "npm run dev --workspace @nomad-x/web",
+    "dev:api": "npm run dev --workspace @nomad-x/api",
+    "build": "npm run build --workspace @nomad-x/web && npm run build --workspace @nomad-x/api",
+    "typecheck": "npm run typecheck --workspace @nomad-x/web && npm run typecheck --workspace @nomad-x/api",
+    "test": "npm run test --workspace @nomad-x/api"
+  }
+}
