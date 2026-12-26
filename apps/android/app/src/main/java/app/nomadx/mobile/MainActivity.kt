@@ -63,7 +63,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun NomadXApp() {
-    var apiUrl by rememberSaveable { mutableStateOf("") }
+    var apiUrl by rememberSaveable { mutableStateOf("https://nomad-x-api.vercel.app") }
     var draft by rememberSaveable { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
@@ -78,19 +78,20 @@ private fun NomadXApp() {
                 Text("Your knowledge.", fontSize = 28.sp, fontWeight = FontWeight.Bold)
                 Text("One connected space.", color = Accent, fontSize = 25.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(7.dp))
-                Text("Connect your NOMAD X server to start chatting with your AI model.", color = Muted, fontSize = 12.sp)
+                Text("Connected to NOMAD X AI · Gemini 3.8 Flash", color = Color.White, fontSize = 12.sp)
                 Spacer(Modifier.height(16.dp))
 
                 OutlinedTextField(
                     value = apiUrl,
                     onValueChange = { apiUrl = it },
                     modifier = Modifier.fillMaxWidth(),
-                    label = { Text("NOMAD X API URL") },
-                    placeholder = { Text("https://your-server.example.com") },
+                    label = { Text("NOMAD X API URL", color = Color.White) },
+                    placeholder = { Text("https://nomad-x-api.vercel.app", color = Color.White.copy(alpha = 0.7f)) },
+                    textStyle = androidx.compose.ui.text.TextStyle(color = Color.White),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 )
-                Text("Use the HTTPS base URL of your deployed API. Do not add /api/v1/ai/chat.", color = Muted, fontSize = 10.sp, modifier = Modifier.padding(top = 5.dp))
+                Text("Server address is prefilled and saved. You do not need to change it.", color = Color.White, fontSize = 10.sp, modifier = Modifier.padding(top = 5.dp))
 
                 Spacer(Modifier.height(14.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -138,7 +139,8 @@ private fun NomadXApp() {
                     value = draft,
                     onValueChange = { draft = it },
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("Ask NOMAD AI…") },
+                    placeholder = { Text("Ask NOMAD AI…", color = Color.White.copy(alpha = 0.7f)) },
+                    textStyle = androidx.compose.ui.text.TextStyle(color = Color.White),
                     enabled = !busy,
                     maxLines = 4,
                 )
