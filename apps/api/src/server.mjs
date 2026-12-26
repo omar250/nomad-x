@@ -1,4 +1,5 @@
 import { createServer } from "node:http";
+import { pathToFileURL } from "node:url";
 
 const port = Number.parseInt(process.env.PORT ?? "3333", 10);
 const host = process.env.HOST ?? "0.0.0.0";
@@ -51,7 +52,7 @@ export function createApiServer() {
   });
 }
 
-if (process.env.NODE_ENV !== "test") {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const server = createApiServer();
   server.listen(port, host, () => {
     console.log(`NOMAD X API listening on http://${host}:${port}`);
