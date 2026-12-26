@@ -74,7 +74,7 @@ export default function App() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ messages: nextMessages }),
       });
-      const result = await response.json() as { message?: ChatMessage; message?: string; error?: string };
+      const result = await response.json() as { message?: ChatMessage | string; error?: string };
       if (!response.ok || !result.message || typeof result.message === "string") {
         throw new Error(typeof result.message === "string" ? result.message : result.error ?? "The AI request failed.");
       }
