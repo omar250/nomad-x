@@ -34,3 +34,10 @@ jobs:
         with:
           gradle-version: 8.9
       - run: gradle -p apps/android assembleDebug
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nomad-x-android-debug-apk
+          path: apps/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
