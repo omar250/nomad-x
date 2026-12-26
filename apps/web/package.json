@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
-    "typecheck": "tsc --noEmit",
-    "test": "node -e "console.log('Web smoke checks are covered by the production build')""
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "vite": "^6.0.7",
