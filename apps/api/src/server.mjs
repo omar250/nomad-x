@@ -2,12 +2,16 @@ import { createServer } from "node:http";
 
 const port = Number.parseInt(process.env.PORT ?? "3333", 10);
 const host = process.env.HOST ?? "0.0.0.0";
+const allowedOrigin = process.env.WEB_ORIGIN ?? "http://localhost:5173";
 
 function sendJson(response, status, payload) {
   response.writeHead(status, {
     "content-type": "application/json; charset=utf-8",
     "cache-control": "no-store",
     "x-content-type-options": "nosniff",
+    "access-control-allow-origin": allowedOrigin,
+    "access-control-allow-methods": "GET, OPTIONS",
+    "vary": "Origin",
   });
   response.end(JSON.stringify(payload));
 }
@@ -15,6 +19,16 @@ function sendJson(response, status, payload) {
 export function createApiServer() {
   return createServer((request, response) => {
     const url = new URL(request.url ?? "/", "http://localhost");
+
+    if (request.method === "OPTIONS") {
+      response.writeHead(204, {
+        "access-control-allow-origin": allowedOrigin,
+        "access-control-allow-methods": "GET, OPTIONS",
+        "access-control-allow-headers": "content-type, authorization",
+        "vary": "Origin",
+      });
+      return response.end();
+    }
 
     if (request.method === "GET" && url.pathname === "/health") {
       return sendJson(response, 200, {
